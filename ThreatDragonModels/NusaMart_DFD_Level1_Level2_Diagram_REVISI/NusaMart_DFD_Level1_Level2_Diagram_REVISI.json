@@ -1,0 +1,4717 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "NusaMart | DFD Level 1 & Level 2 | STRIDE (Revisi)",
+    "owner": "Evaluasi Studi Kasus NusaMart",
+    "description": "REVISI dari model awal. Perubahan utama: penambahan D3 Audit Log, D4 Backup, D5 Konfigurasi & Secret dan proses 5.0 Administrasi; perbaikan flow 3.0->4.0 dan status pengiriman; konsolidasi D1 pada Level 2 dan penempatan trust boundary yang benar; perbaikan metadata flow (HTTPS/encryption/public network) agar STRIDE auto-suggest akurat. Fakta kasus tetap; inferensi ditandai pada deskripsi.",
+    "id": "05f9c248-1dc9-4db4-a2d8-db0e1d5f065f"
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "description": "DFD Level 1 - versi revisi",
+        "diagramType": "STRIDE",
+        "id": 0,
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "",
+        "title": "DFD Level 1 - Sistem NusaMart (Revisi)",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 40,
+              "y": 80
+            },
+            "size": {
+              "width": 190,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Pengunjung"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "id": "f183783b-f3d1-532d-9922-09e430466aaf",
+            "data": {
+              "name": "Pengunjung",
+              "description": "Pengunjung anonim: hanya membaca katalog publik.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 200
+            },
+            "size": {
+              "width": 190,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Pelanggan"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "id": "64fdcee6-0c72-4f32-8cb1-b8543a4638d9",
+            "data": {
+              "name": "Pelanggan",
+              "description": "Pelanggan terautentikasi: akun, alamat, checkout, riwayat order.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 420
+            },
+            "size": {
+              "width": 190,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Staf Operasional"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "id": "8fc500f7-63c5-5857-83dd-7dcc23fcfad4",
+            "data": {
+              "name": "Staf Operasional",
+              "description": "Staf: password tanpa MFA (SEC-04).",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 540
+            },
+            "size": {
+              "width": 190,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Administrator"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "id": "42115e49-1b75-59b1-b8d8-8ed1b0e5a2c2",
+            "data": {
+              "name": "Administrator",
+              "description": "Admin: password + OTP (SEC-03); kelola akun staf & konfigurasi.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 300,
+              "y": 140
+            },
+            "size": {
+              "width": 190,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Customer Web App"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "3c0bc9f1-6cf4-51f1-ae57-09c82fb5d021",
+            "data": {
+              "name": "Customer Web App",
+              "description": "Frontend JS di browser pelanggan (public network).",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isWebApplication": true
+            }
+          },
+          {
+            "position": {
+              "x": 300,
+              "y": 460
+            },
+            "size": {
+              "width": 190,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Admin Web Dashboard"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "4ed9081b-b0be-50ff-8246-c5b84edfb732",
+            "data": {
+              "name": "Admin Web Dashboard",
+              "description": "Frontend JS di browser staf/administrator (public network).",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isWebApplication": true
+            }
+          },
+          {
+            "position": {
+              "x": 600,
+              "y": 300
+            },
+            "size": {
+              "width": 190,
+              "height": 85
+            },
+            "attrs": {
+              "text": {
+                "text": "Nginx Reverse Proxy"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "35d3baff-e996-58e6-b5cf-83791d0e9dae",
+            "data": {
+              "name": "Nginx Reverse Proxy",
+              "description": "Terminasi HTTPS publik, routing API dan endpoint webhook.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 850,
+              "y": 80
+            },
+            "size": {
+              "width": 210,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "1.0 Akun & Sesi"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "f5728f38-d671-5a2e-bc13-1cb25d30dc8f",
+            "data": {
+              "name": "1.0 Akun & Sesi",
+              "description": "Login, registrasi, profil, sesi, dan akses order milik pengguna.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 850,
+              "y": 210
+            },
+            "size": {
+              "width": 210,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "2.0 Katalog & Stok"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "1cd1e83d-9aa8-56cc-acd5-cba561c82063",
+            "data": {
+              "name": "2.0 Katalog & Stok",
+              "description": "Katalog publik; pengubahan produk, harga dan stok sesuai role.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 850,
+              "y": 380
+            },
+            "size": {
+              "width": 210,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "3.0 Checkout & Pembayaran"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "f455c0ec-1893-5a3a-9245-721c41dd1527",
+            "data": {
+              "name": "3.0 Checkout & Pembayaran",
+              "description": "Proses logis; didekomposisi pada DFD Level 2.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 850,
+              "y": 560
+            },
+            "size": {
+              "width": 210,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "4.0 Pemrosesan Pengiriman"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "1547ea32-383c-5ca2-9e07-041607cd6bf9",
+            "data": {
+              "name": "4.0 Pemrosesan Pengiriman",
+              "description": "Status order dibayar, instruksi pengiriman, dan resi.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 850,
+              "y": 720
+            },
+            "size": {
+              "width": 210,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "5.0 Administrasi & Konfigurasi"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "5744be7a-0bf2-4aa1-b8be-8a218d7ea006",
+            "data": {
+              "name": "5.0 Administrasi & Konfigurasi",
+              "description": "Kelola akun staf, konfigurasi sistem, review log, dan laporan.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 1320,
+              "y": 100
+            },
+            "size": {
+              "width": 240,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "D1 PostgreSQL Privat"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "id": "7e25ae0c-53e0-5e95-9ea1-cf11eb248b71",
+            "data": {
+              "name": "D1 PostgreSQL Privat",
+              "description": "Akun, password hash, produk, harga, stok, order, pembayaran, alamat, status pengiriman.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": false,
+              "storesCredentials": true,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesInventory": true
+            }
+          },
+          {
+            "position": {
+              "x": 1320,
+              "y": 250
+            },
+            "size": {
+              "width": 240,
+              "height": 85
+            },
+            "attrs": {
+              "text": {
+                "text": "D2 Cloud Object Storage"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "id": "b129ad7b-4517-5ea0-80f4-7a350b183400",
+            "data": {
+              "name": "D2 Cloud Object Storage",
+              "description": "Media dan gambar produk. Kontrol akses bucket belum diverifikasi.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 1320,
+              "y": 400
+            },
+            "size": {
+              "width": 240,
+              "height": 85
+            },
+            "attrs": {
+              "text": {
+                "text": "D3 Audit Log"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "id": "bd96b8bb-7f29-42a4-af9d-9fe51df5a92f",
+            "data": {
+              "name": "D3 Audit Log",
+              "description": "Login gagal, error server, perubahan status order/katalog. Retensi 14 hari (SEC-12).",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": true,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 1320,
+              "y": 550
+            },
+            "size": {
+              "width": 240,
+              "height": 85
+            },
+            "attrs": {
+              "text": {
+                "text": "D5 Konfigurasi & Secret"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "id": "52fcb695-05ef-4cc2-9199-3da070b842a7",
+            "data": {
+              "name": "D5 Konfigurasi & Secret",
+              "description": "API key, webhook secret, kredensial layanan (SEC-22). Akses belum diverifikasi.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": false,
+              "storesCredentials": true,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 1320,
+              "y": 700
+            },
+            "size": {
+              "width": 240,
+              "height": 85
+            },
+            "attrs": {
+              "text": {
+                "text": "D4 Backup"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "id": "e9cc040c-67c2-4062-a5ea-16842aa91832",
+            "data": {
+              "name": "D4 Backup",
+              "description": "Backup database otomatis harian pada cloud terpisah logis (SEC-15/16).",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 1800,
+              "y": 380
+            },
+            "size": {
+              "width": 200,
+              "height": 75
+            },
+            "attrs": {
+              "text": {
+                "text": "Payment Gateway (Eksternal)"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "id": "f5fbe0ed-9237-5094-bd9f-4d5c191780f2",
+            "data": {
+              "name": "Payment Gateway (Eksternal)",
+              "description": "Menerima referensi order+nominal; mengirim instruksi bayar dan webhook status.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 1800,
+              "y": 560
+            },
+            "size": {
+              "width": 200,
+              "height": 75
+            },
+            "attrs": {
+              "text": {
+                "text": "Shipping Provider API"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "id": "a43ef4cf-956d-52f4-8cc6-70649326dfb7",
+            "data": {
+              "name": "Shipping Provider API",
+              "description": "Integrasi eksternal: data penerima dan nomor resi.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 1800,
+              "y": 740
+            },
+            "size": {
+              "width": 200,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Email Transaksional"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "id": "57ec0cd2-058c-598d-bc33-b86d264750f8",
+            "data": {
+              "name": "Email Transaksional",
+              "description": "Provider eksternal notifikasi transaksi.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Akses katalog publik",
+              "description": "Pengunjung membuka katalog tanpa login.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Akses katalog publik"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "4bd681b4-1662-49dc-8950-432e0e0e871a",
+            "source": {
+              "cell": "f183783b-f3d1-532d-9922-09e430466aaf"
+            },
+            "target": {
+              "cell": "3c0bc9f1-6cf4-51f1-ae57-09c82fb5d021"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Akses akun & transaksi",
+              "description": "Login, profil, checkout, riwayat order.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Akses akun & transaksi"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "2de9c02e-6bc7-4eb3-a17e-43af31f8ee0f",
+            "source": {
+              "cell": "64fdcee6-0c72-4f32-8cb1-b8543a4638d9"
+            },
+            "target": {
+              "cell": "3c0bc9f1-6cf4-51f1-ae57-09c82fb5d021"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-01a HTTPS permintaan browser",
+              "description": "Permintaan API pelanggan; sesi/cookie.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-01a HTTPS permintaan browser"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "b097ffe5-07d7-4517-b485-8f8b2c3abbe9",
+            "source": {
+              "cell": "3c0bc9f1-6cf4-51f1-ae57-09c82fb5d021"
+            },
+            "target": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-01b HTTPS respons browser",
+              "description": "Respons aplikasi dan sesi.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-01b HTTPS respons browser"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "1804c8d8-42a4-4498-82fb-1b3ad0e561d7",
+            "source": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "target": {
+              "cell": "3c0bc9f1-6cf4-51f1-ae57-09c82fb5d021"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-01c login / registrasi",
+              "description": "Rute autentikasi, registrasi dan profil.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-01c login / registrasi"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "f2f27f88-1c65-4f41-aa68-e992603d5a73",
+            "source": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "target": {
+              "cell": "f5728f38-d671-5a2e-bc13-1cb25d30dc8f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-01d sesi / profil",
+              "description": "Respons API sesi dan profil.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-01d sesi / profil"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "8d77aaa8-f3a1-47e6-afd0-e561e6df39e2",
+            "source": {
+              "cell": "f5728f38-d671-5a2e-bc13-1cb25d30dc8f"
+            },
+            "target": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-02 query akun",
+              "description": "Validasi kredensial dan baca profil.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-02 query akun"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "7f96aded-ac77-43a1-bb85-b06dd812d83a",
+            "source": {
+              "cell": "f5728f38-d671-5a2e-bc13-1cb25d30dc8f"
+            },
+            "target": {
+              "cell": "7e25ae0c-53e0-5e95-9ea1-cf11eb248b71"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-02 data akun",
+              "description": "Hash, profil, dan order terkait.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-02 data akun"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "707523e7-484d-498f-9c22-5710c8df322b",
+            "source": {
+              "cell": "7e25ae0c-53e0-5e95-9ea1-cf11eb248b71"
+            },
+            "target": {
+              "cell": "f5728f38-d671-5a2e-bc13-1cb25d30dc8f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-03 checkout",
+              "description": "Keranjang, jumlah, alamat, sesi.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-03 checkout"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "01854464-6ce4-4d62-afb6-433579180ac2",
+            "source": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "target": {
+              "cell": "f455c0ec-1893-5a3a-9245-721c41dd1527"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-03b konfirmasi checkout",
+              "description": "Instruksi pembayaran dan status order.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-03b konfirmasi checkout"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "5a148eb8-2086-4cc8-8096-968a79a94914",
+            "source": {
+              "cell": "f455c0ec-1893-5a3a-9245-721c41dd1527"
+            },
+            "target": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Baca katalog publik",
+              "description": "Permintaan katalog tanpa login.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Baca katalog publik"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "04d7fd13-8e3d-4a90-ba8f-5fcfd03072de",
+            "source": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "target": {
+              "cell": "1cd1e83d-9aa8-56cc-acd5-cba561c82063"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-09a katalog / admin",
+              "description": "Permintaan CRUD berbasis role.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-09a katalog / admin"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "ad71d4cd-f903-4559-b114-16c8157d5662",
+            "source": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "target": {
+              "cell": "1cd1e83d-9aa8-56cc-acd5-cba561c82063"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Katalog / stok",
+              "description": "Respons katalog dan stok.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Katalog / stok"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "045f935c-9718-41b0-afef-5e4d0518e5f8",
+            "source": {
+              "cell": "1cd1e83d-9aa8-56cc-acd5-cba561c82063"
+            },
+            "target": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-04 update katalog",
+              "description": "Perubahan produk, harga, stok, dan audit konteks.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-04 update katalog"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "123bcc96-fa5c-4e0a-8e7b-c8199b8b8b95",
+            "source": {
+              "cell": "1cd1e83d-9aa8-56cc-acd5-cba561c82063"
+            },
+            "target": {
+              "cell": "7e25ae0c-53e0-5e95-9ea1-cf11eb248b71"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-04 baca katalog",
+              "description": "Data katalog dan status stok.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-04 baca katalog"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "a84b640a-a91f-4d92-bb18-eaada3556815",
+            "source": {
+              "cell": "7e25ae0c-53e0-5e95-9ea1-cf11eb248b71"
+            },
+            "target": {
+              "cell": "1cd1e83d-9aa8-56cc-acd5-cba561c82063"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-10 unggah / baca media",
+              "description": "Unggah dan akses media produk.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS (S3 API)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-10 unggah / baca media"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "bcd61c65-4b67-48cb-860b-fdcd8d0f9857",
+            "source": {
+              "cell": "1cd1e83d-9aa8-56cc-acd5-cba561c82063"
+            },
+            "target": {
+              "cell": "b129ad7b-4517-5ea0-80f4-7a350b183400"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-10 media",
+              "description": "Hasil pembacaan objek media.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS (S3 API)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-10 media"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "d028780c-eac6-4253-846d-c6700b48cc09",
+            "source": {
+              "cell": "b129ad7b-4517-5ea0-80f4-7a350b183400"
+            },
+            "target": {
+              "cell": "1cd1e83d-9aa8-56cc-acd5-cba561c82063"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-04 baca / tulis order",
+              "description": "Harga/stok, pembuatan order Pending Payment, reservasi stok.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-04 baca / tulis order"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "e489bde1-4c92-4dc9-95d1-c15950f30c00",
+            "source": {
+              "cell": "f455c0ec-1893-5a3a-9245-721c41dd1527"
+            },
+            "target": {
+              "cell": "7e25ae0c-53e0-5e95-9ea1-cf11eb248b71"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-04 data order",
+              "description": "Harga/stok/referensi/status order.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-04 data order"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "28a69f87-f979-4385-908d-c6f96cdc840c",
+            "source": {
+              "cell": "7e25ae0c-53e0-5e95-9ea1-cf11eb248b71"
+            },
+            "target": {
+              "cell": "f455c0ec-1893-5a3a-9245-721c41dd1527"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-05 order + nominal",
+              "description": "Buat transaksi pembayaran VA/QRIS.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-05 order + nominal"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "5d04d991-9942-4e4b-b26c-5748adf3a448",
+            "source": {
+              "cell": "f455c0ec-1893-5a3a-9245-721c41dd1527"
+            },
+            "target": {
+              "cell": "f5fbe0ed-9237-5094-bd9f-4d5c191780f2"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-05b instruksi bayar",
+              "description": "Response sinkron atas request keluar: referensi dan instruksi.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-05b instruksi bayar"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "8214787f-8c83-48d4-a756-90c0beacfda8",
+            "source": {
+              "cell": "f5fbe0ed-9237-5094-bd9f-4d5c191780f2"
+            },
+            "target": {
+              "cell": "f455c0ec-1893-5a3a-9245-721c41dd1527"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-06 webhook",
+              "description": "Notifikasi status pembayaran dari provider.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-06 webhook"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "352c68ca-9a92-4eca-a3d4-60697517582b",
+            "source": {
+              "cell": "f5fbe0ed-9237-5094-bd9f-4d5c191780f2"
+            },
+            "target": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-06 webhook diteruskan",
+              "description": "Webhook diteruskan ke backend.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-06 webhook diteruskan"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "e76d5948-4405-4dcf-8a89-f123531ff329",
+            "source": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "target": {
+              "cell": "f455c0ec-1893-5a3a-9245-721c41dd1527"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-06b ACK webhook",
+              "description": "Pengakuan penerimaan webhook.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-06b ACK webhook"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "d51f7074-156b-4203-8618-9b2f1238f968",
+            "source": {
+              "cell": "f455c0ec-1893-5a3a-9245-721c41dd1527"
+            },
+            "target": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Order dibayar",
+              "description": "Order dengan status pembayaran sah siap diproses.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "internal",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Order dibayar"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "a1b777d4-0561-40c1-966a-9a889d23fadf",
+            "source": {
+              "cell": "f455c0ec-1893-5a3a-9245-721c41dd1527"
+            },
+            "target": {
+              "cell": "1547ea32-383c-5ca2-9e07-041607cd6bf9"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-11a notifikasi pembayaran",
+              "description": "Notifikasi transaksi melalui provider email.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-11a notifikasi pembayaran"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "212016e6-c2c0-4198-a649-03f8bc901d22",
+            "source": {
+              "cell": "f455c0ec-1893-5a3a-9245-721c41dd1527"
+            },
+            "target": {
+              "cell": "57ec0cd2-058c-598d-bc33-b86d264750f8"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Operasional",
+              "description": "Staf membuka dashboard operasional.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Operasional"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "5e3b8ed8-4767-4f93-a225-d68a968cf098",
+            "source": {
+              "cell": "8fc500f7-63c5-5857-83dd-7dcc23fcfad4"
+            },
+            "target": {
+              "cell": "4ed9081b-b0be-50ff-8246-c5b84edfb732"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Administrasi",
+              "description": "Administrator membuka dashboard.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Administrasi"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "2ac66f94-9b49-4522-854c-63c27075420f",
+            "source": {
+              "cell": "42115e49-1b75-59b1-b8d8-8ed1b0e5a2c2"
+            },
+            "target": {
+              "cell": "4ed9081b-b0be-50ff-8246-c5b84edfb732"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-09b HTTPS aksi",
+              "description": "Manajemen produk, order dan akun via HTTPS.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-09b HTTPS aksi"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "9a23ac1e-6120-4cd9-a35c-b2512d42d8e7",
+            "source": {
+              "cell": "4ed9081b-b0be-50ff-8246-c5b84edfb732"
+            },
+            "target": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-09c HTTPS respons",
+              "description": "Respons dashboard staf/admin.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-09c HTTPS respons"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "a4ac37c7-d3be-4761-9dc6-c1b8d1b578ca",
+            "source": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "target": {
+              "cell": "4ed9081b-b0be-50ff-8246-c5b84edfb732"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Proses order",
+              "description": "Permintaan operasi pengiriman.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Proses order"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "504e76de-d670-4d43-9077-3c83bf7e47d3",
+            "source": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "target": {
+              "cell": "1547ea32-383c-5ca2-9e07-041607cd6bf9"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-12a admin & konfigurasi",
+              "description": "Kelola akun staf, konfigurasi, review log.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-12a admin & konfigurasi"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "eb0be38e-f10d-459d-a08c-34e020877e6f",
+            "source": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "target": {
+              "cell": "5744be7a-0bf2-4aa1-b8be-8a218d7ea006"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-12b respons administrasi",
+              "description": "Respons fungsi administrasi.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-12b respons administrasi"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "212ee63a-eedf-425c-ae30-ffa7838e0d0f",
+            "source": {
+              "cell": "5744be7a-0bf2-4aa1-b8be-8a218d7ea006"
+            },
+            "target": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Baca / tulis status pengiriman",
+              "description": "Order dibayar, resi, status pengiriman.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Baca / tulis status pengiriman"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "84a29f10-90d8-4342-bb56-3d8368d620aa",
+            "source": {
+              "cell": "1547ea32-383c-5ca2-9e07-041607cd6bf9"
+            },
+            "target": {
+              "cell": "7e25ae0c-53e0-5e95-9ea1-cf11eb248b71"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Status pengiriman",
+              "description": "Detail order dan resi.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Status pengiriman"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "45949a1c-a3b7-4c80-9bc1-131bec8ad461",
+            "source": {
+              "cell": "7e25ae0c-53e0-5e95-9ea1-cf11eb248b71"
+            },
+            "target": {
+              "cell": "1547ea32-383c-5ca2-9e07-041607cd6bf9"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-07 penerima / alamat",
+              "description": "Permintaan pengiriman berisi data penerima.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-07 penerima / alamat"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "8bfbc582-83de-4408-a0d0-53c3d6fd0ce1",
+            "source": {
+              "cell": "1547ea32-383c-5ca2-9e07-041607cd6bf9"
+            },
+            "target": {
+              "cell": "a43ef4cf-956d-52f4-8cc6-70649326dfb7"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-08 resi / status",
+              "description": "Nomor resi dan status pengiriman.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-08 resi / status"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "b9413268-4261-4bb2-a85e-00f0b7a27d80",
+            "source": {
+              "cell": "a43ef4cf-956d-52f4-8cc6-70649326dfb7"
+            },
+            "target": {
+              "cell": "1547ea32-383c-5ca2-9e07-041607cd6bf9"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-11b notifikasi pengiriman",
+              "description": "Notifikasi status pengiriman ke pelanggan.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-11b notifikasi pengiriman"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "0b1245e4-5532-4b55-afc2-6cd20421df6e",
+            "source": {
+              "cell": "1547ea32-383c-5ca2-9e07-041607cd6bf9"
+            },
+            "target": {
+              "cell": "57ec0cd2-058c-598d-bc33-b86d264750f8"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Status pengiriman ke pelanggan",
+              "description": "Data status pengiriman untuk ditampilkan ke pelanggan.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Status pengiriman ke pelanggan"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "15a56949-8c70-4845-9083-5de4b7010865",
+            "source": {
+              "cell": "1547ea32-383c-5ca2-9e07-041607cd6bf9"
+            },
+            "target": {
+              "cell": "35d3baff-e996-58e6-b5cf-83791d0e9dae"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Kelola akun staf & konfigurasi",
+              "description": "Tulis akun staf, role, dan konfigurasi sistem.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Kelola akun staf & konfigurasi"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "f6836603-aafc-4d32-b97c-ab55b19c9664",
+            "source": {
+              "cell": "5744be7a-0bf2-4aa1-b8be-8a218d7ea006"
+            },
+            "target": {
+              "cell": "7e25ae0c-53e0-5e95-9ea1-cf11eb248b71"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Data akun staf",
+              "description": "Baca akun staf dan konfigurasi.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Data akun staf"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "6de02da4-91c8-474a-8d5d-b81782731804",
+            "source": {
+              "cell": "7e25ae0c-53e0-5e95-9ea1-cf11eb248b71"
+            },
+            "target": {
+              "cell": "5744be7a-0bf2-4aa1-b8be-8a218d7ea006"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Log autentikasi",
+              "description": "Login berhasil/gagal dan peristiwa sesi (SEC-11).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Log autentikasi"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "d8e77b4f-e676-4b45-b531-5275796a8842",
+            "source": {
+              "cell": "f5728f38-d671-5a2e-bc13-1cb25d30dc8f"
+            },
+            "target": {
+              "cell": "bd96b8bb-7f29-42a4-af9d-9fe51df5a92f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Log perubahan katalog",
+              "description": "Jejak perubahan harga/stok/produk.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Log perubahan katalog"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "4ecfa407-c0d8-4312-8e6d-08e49c3f48df",
+            "source": {
+              "cell": "1cd1e83d-9aa8-56cc-acd5-cba561c82063"
+            },
+            "target": {
+              "cell": "bd96b8bb-7f29-42a4-af9d-9fe51df5a92f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Log perubahan status order",
+              "description": "Jejak transisi status pembayaran/order (SEC-11).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Log perubahan status order"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "bf1da719-34b6-4fde-b292-7a1de1c7f9cf",
+            "source": {
+              "cell": "f455c0ec-1893-5a3a-9245-721c41dd1527"
+            },
+            "target": {
+              "cell": "bd96b8bb-7f29-42a4-af9d-9fe51df5a92f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Review log & laporan",
+              "description": "Review log keamanan dan penyusunan laporan.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Review log & laporan"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "9ec29292-14cb-4a73-bda7-4d8d06a00673",
+            "source": {
+              "cell": "bd96b8bb-7f29-42a4-af9d-9fe51df5a92f"
+            },
+            "target": {
+              "cell": "5744be7a-0bf2-4aa1-b8be-8a218d7ea006"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Backup harian",
+              "description": "Backup database otomatis setiap malam (SEC-15).",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS (S3 API)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Backup harian"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "a1725fcf-3c86-4ecf-8534-74bcd14d3dab",
+            "source": {
+              "cell": "7e25ae0c-53e0-5e95-9ea1-cf11eb248b71"
+            },
+            "target": {
+              "cell": "e9cc040c-67c2-4062-a5ea-16842aa91832"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Kunci sesi & signing",
+              "description": "Kunci/salt dan parameter sesi.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Kunci sesi & signing"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "221ebfd4-efce-4308-8903-f6ab7bcbad1d",
+            "source": {
+              "cell": "52fcb695-05ef-4cc2-9199-3da070b842a7"
+            },
+            "target": {
+              "cell": "f5728f38-d671-5a2e-bc13-1cb25d30dc8f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Baca API key & webhook secret",
+              "description": "Kredensial integrasi payment dan webhook.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Baca API key & webhook secret"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "22bd3417-f889-49ac-b6f7-a74dba9eb158",
+            "source": {
+              "cell": "52fcb695-05ef-4cc2-9199-3da070b842a7"
+            },
+            "target": {
+              "cell": "f455c0ec-1893-5a3a-9245-721c41dd1527"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Baca kredensial API ekspedisi",
+              "description": "API key layanan pengiriman.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Baca kredensial API ekspedisi"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "894cbd00-bb22-4090-ad28-8c29be0c19bd",
+            "source": {
+              "cell": "52fcb695-05ef-4cc2-9199-3da070b842a7"
+            },
+            "target": {
+              "cell": "1547ea32-383c-5ca2-9e07-041607cd6bf9"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "",
+              "description": "Trust boundary: TB1 | Public Internet ke Application Zone",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "TB1 Public → App"
+                  }
+                }
+              }
+            ],
+            "id": "9fa18e63-d2b7-446b-9e1e-d97666b99cc7",
+            "source": {
+              "x": 560,
+              "y": 40
+            },
+            "target": {
+              "x": 560,
+              "y": 1150
+            },
+            "vertices": []
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "",
+              "description": "Trust boundary: TB2 | Application ke Private Data Zone",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "TB2 App → Data"
+                  }
+                }
+              }
+            ],
+            "id": "f7e14955-d679-43f6-8cdf-5c10351474ad",
+            "source": {
+              "x": 1250,
+              "y": 40
+            },
+            "target": {
+              "x": 1250,
+              "y": 1150
+            },
+            "vertices": []
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "",
+              "description": "Trust boundary: TB3 | Infrastruktur NusaMart ke layanan eksternal",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "TB3 App → External"
+                  }
+                }
+              }
+            ],
+            "id": "e72facd3-b4b2-48e5-a670-7afa6355d45f",
+            "source": {
+              "x": 1700,
+              "y": 40
+            },
+            "target": {
+              "x": 1700,
+              "y": 1150
+            },
+            "vertices": []
+          }
+        ]
+      },
+      {
+        "description": "DFD Level 2 - dekomposisi 3.0 - versi revisi",
+        "diagramType": "STRIDE",
+        "id": 1,
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "",
+        "title": "DFD Level 2 - Checkout dan Pembayaran (Proses 3.0) (Revisi)",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 40,
+              "y": 120
+            },
+            "size": {
+              "width": 180,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Pelanggan / Browser"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "id": "8a51fb71-7176-553c-91a9-30a05ba942e6",
+            "data": {
+              "name": "Pelanggan / Browser",
+              "description": "Sesi login; mengirim keranjang, kuantitas dan alamat.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 300,
+              "y": 120
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Nginx (HTTPS ingress)"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "e3501370-2098-5651-8ada-637eb5c843a1",
+            "data": {
+              "name": "Nginx (HTTPS ingress)",
+              "description": "Proxy menerima request checkout dan webhook publik.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 560,
+              "y": 80
+            },
+            "size": {
+              "width": 215,
+              "height": 78
+            },
+            "attrs": {
+              "text": {
+                "text": "3.1 Validasi Sesi & Checkout"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "0446113b-08d2-53c5-8f92-e60e54ce52d1",
+            "data": {
+              "name": "3.1 Validasi Sesi & Checkout",
+              "description": "Autentikasi, otorisasi kepemilikan alamat/order, validasi cart dan alamat.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 560,
+              "y": 210
+            },
+            "size": {
+              "width": 215,
+              "height": 78
+            },
+            "attrs": {
+              "text": {
+                "text": "3.2 Harga, Stok & Total"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "5cf4f99f-ed0e-58db-872a-2f57f8e2720a",
+            "data": {
+              "name": "3.2 Harga, Stok & Total",
+              "description": "Mengambil harga/stok otoritatif dari PostgreSQL dan menghitung total server-side.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 560,
+              "y": 340
+            },
+            "size": {
+              "width": 215,
+              "height": 78
+            },
+            "attrs": {
+              "text": {
+                "text": "3.3 Buat Pending Payment"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "0306c8f8-d222-557b-b39a-a4eb9f846e5f",
+            "data": {
+              "name": "3.3 Buat Pending Payment",
+              "description": "Menyimpan order/status Pending Payment dan mereservasi stok secara atomik.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 900,
+              "y": 340
+            },
+            "size": {
+              "width": 215,
+              "height": 78
+            },
+            "attrs": {
+              "text": {
+                "text": "3.4 Inisiasi Pembayaran"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "a01e923d-6010-5395-96a1-8f5a4d41248c",
+            "data": {
+              "name": "3.4 Inisiasi Pembayaran",
+              "description": "Kirim referensi order dan nominal ke provider; kembalikan instruksi.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 560,
+              "y": 540
+            },
+            "size": {
+              "width": 215,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "3.7 Respons Checkout"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "394bcdae-466b-5239-bda1-73b22b58446c",
+            "data": {
+              "name": "3.7 Respons Checkout",
+              "description": "Menampilkan instruksi/hasil checkout kepada pelanggan.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 900,
+              "y": 540
+            },
+            "size": {
+              "width": 225,
+              "height": 85
+            },
+            "attrs": {
+              "text": {
+                "text": "3.5 Terima & Verifikasi Webhook"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "3d662e4b-c280-5255-9d67-a1548b42357d",
+            "data": {
+              "name": "3.5 Terima & Verifikasi Webhook",
+              "description": "Autentikasi webhook, validasi payload/reference, anti-replay (belum terverifikasi).",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 900,
+              "y": 680
+            },
+            "size": {
+              "width": 235,
+              "height": 85
+            },
+            "attrs": {
+              "text": {
+                "text": "3.6 Perbarui Status & Rekonsiliasi"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "88199f3d-19f8-59d3-ad15-9609fe36b64c",
+            "data": {
+              "name": "3.6 Perbarui Status & Rekonsiliasi",
+              "description": "Transisi status idempoten, rekonsiliasi dengan provider, pemicu pengiriman.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 560,
+              "y": 680
+            },
+            "size": {
+              "width": 215,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "3.8 Notifikasi Order"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "3fe6cc9a-3fb9-4805-bca8-16b459530f8d",
+            "data": {
+              "name": "3.8 Notifikasi Order",
+              "description": "Menyusun dan mengirim notifikasi email transaksional.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 560,
+              "y": 870
+            },
+            "size": {
+              "width": 215,
+              "height": 78
+            },
+            "attrs": {
+              "text": {
+                "text": "4.0 Pemrosesan Pengiriman (konteks)"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "id": "c4fcab13-7af4-5723-b887-8e8b12814d53",
+            "data": {
+              "name": "4.0 Pemrosesan Pengiriman (konteks)",
+              "description": "Konteks dari Level 1; hanya menerima order yang sudah sah dibayar.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 1360,
+              "y": 240
+            },
+            "size": {
+              "width": 240,
+              "height": 90
+            },
+            "attrs": {
+              "text": {
+                "text": "D1 PostgreSQL (privat)"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "id": "6e74231c-cc95-5ca3-b9a7-517dc737c706",
+            "data": {
+              "name": "D1 PostgreSQL (privat)",
+              "description": "Satu database logis: akun, alamat, produk/stok, order, pembayaran, referensi provider, status.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": false,
+              "storesCredentials": true,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesInventory": true
+            }
+          },
+          {
+            "position": {
+              "x": 1360,
+              "y": 430
+            },
+            "size": {
+              "width": 240,
+              "height": 85
+            },
+            "attrs": {
+              "text": {
+                "text": "D3 Audit Log"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "id": "b9cb376e-e51d-42a8-95df-5bb3a6a1d487",
+            "data": {
+              "name": "D3 Audit Log",
+              "description": "Jejak perubahan status order/pembayaran dan kegagalan verifikasi webhook.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": true,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 1360,
+              "y": 600
+            },
+            "size": {
+              "width": 240,
+              "height": 85
+            },
+            "attrs": {
+              "text": {
+                "text": "D5 Konfigurasi & Secret"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "id": "6b2ed796-9d4f-43b4-a6b9-298922d4ba97",
+            "data": {
+              "name": "D5 Konfigurasi & Secret",
+              "description": "API key provider, webhook secret, kredensial layanan.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "isALog": false,
+              "storesCredentials": true,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": {
+              "x": 1800,
+              "y": 340
+            },
+            "size": {
+              "width": 200,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Payment Gateway"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "id": "5d1d6f5c-d005-5e5c-8542-5640e3743f2f",
+            "data": {
+              "name": "Payment Gateway",
+              "description": "Pihak eksternal: VA/QRIS, callback status. Protokol internal provider di luar cakupan.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 1800,
+              "y": 820
+            },
+            "size": {
+              "width": 190,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Email Service"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "id": "e75eddc3-d8b3-524d-beb2-72557b389c1f",
+            "data": {
+              "name": "Email Service",
+              "description": "Layanan transaksional eksternal (zona eksternal).",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTPS checkout",
+              "description": "Keranjang, alamat, sesi.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "HTTPS checkout"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "03a3453a-ec97-4a07-941c-a37e3563cd11",
+            "source": {
+              "cell": "8a51fb71-7176-553c-91a9-30a05ba942e6"
+            },
+            "target": {
+              "cell": "e3501370-2098-5651-8ada-637eb5c843a1"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Request checkout",
+              "description": "Konteks sesi dan checkout.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Request checkout"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "c4b83bdc-12ac-4390-b82b-4b51d6197ae3",
+            "source": {
+              "cell": "e3501370-2098-5651-8ada-637eb5c843a1"
+            },
+            "target": {
+              "cell": "0446113b-08d2-53c5-8f92-e60e54ce52d1"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Baca akun & alamat",
+              "description": "Validasi pemilik alamat dan sesi.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Baca akun & alamat"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "72dcec2a-d5cc-4b0f-9ba3-8c5d97eebc6e",
+            "source": {
+              "cell": "0446113b-08d2-53c5-8f92-e60e54ce52d1"
+            },
+            "target": {
+              "cell": "6e74231c-cc95-5ca3-b9a7-517dc737c706"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Akun / alamat",
+              "description": "Data akun/alamat tervalidasi.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Akun / alamat"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "98b6aaa6-d0e0-4367-a71a-ad5eb0b65cfe",
+            "source": {
+              "cell": "6e74231c-cc95-5ca3-b9a7-517dc737c706"
+            },
+            "target": {
+              "cell": "0446113b-08d2-53c5-8f92-e60e54ce52d1"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Cart tervalidasi",
+              "description": "Item ID dan kuantitas; harga tidak dipercaya dari klien.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "internal",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Cart tervalidasi"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "8042796a-7e7f-435a-a643-b68056cac482",
+            "source": {
+              "cell": "0446113b-08d2-53c5-8f92-e60e54ce52d1"
+            },
+            "target": {
+              "cell": "5cf4f99f-ed0e-58db-872a-2f57f8e2720a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Baca harga/stok",
+              "description": "Data harga dan stok otoritatif.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Baca harga/stok"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "a61aed4e-4dd7-48ea-8ed0-7ba89f2bd179",
+            "source": {
+              "cell": "5cf4f99f-ed0e-58db-872a-2f57f8e2720a"
+            },
+            "target": {
+              "cell": "6e74231c-cc95-5ca3-b9a7-517dc737c706"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Harga / stok",
+              "description": "Data untuk menghitung nominal.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Harga / stok"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "6105cef9-5025-4984-a077-7f856a7fa040",
+            "source": {
+              "cell": "6e74231c-cc95-5ca3-b9a7-517dc737c706"
+            },
+            "target": {
+              "cell": "5cf4f99f-ed0e-58db-872a-2f57f8e2720a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Total server-side",
+              "description": "Item, kuantitas, nominal, alamat.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "internal",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Total server-side"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "4b55a271-3238-4c45-affe-533b57b0d8ca",
+            "source": {
+              "cell": "5cf4f99f-ed0e-58db-872a-2f57f8e2720a"
+            },
+            "target": {
+              "cell": "0306c8f8-d222-557b-b39a-a4eb9f846e5f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "INSERT Pending Payment",
+              "description": "Simpan order dan relasi pembayaran.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "INSERT Pending Payment"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "e08a8b3a-8e28-4bed-9e86-c921e0d02e82",
+            "source": {
+              "cell": "0306c8f8-d222-557b-b39a-a4eb9f846e5f"
+            },
+            "target": {
+              "cell": "6e74231c-cc95-5ca3-b9a7-517dc737c706"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "UPDATE reservasi stok",
+              "description": "Kurangi/reservasi stok secara atomik untuk mencegah oversell.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "UPDATE reservasi stok"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "19fac5ce-c610-4470-8509-bb427fdd6064",
+            "source": {
+              "cell": "0306c8f8-d222-557b-b39a-a4eb9f846e5f"
+            },
+            "target": {
+              "cell": "6e74231c-cc95-5ca3-b9a7-517dc737c706"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Order ID / status",
+              "description": "Hasil commit dan referensi order.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Order ID / status"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "1ae34359-36d2-489e-b278-115072eee983",
+            "source": {
+              "cell": "6e74231c-cc95-5ca3-b9a7-517dc737c706"
+            },
+            "target": {
+              "cell": "0306c8f8-d222-557b-b39a-a4eb9f846e5f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Order & nominal",
+              "description": "Referensi untuk payment request.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "internal",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Order & nominal"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "0cf326f1-6e61-44bf-89af-0794d559151d",
+            "source": {
+              "cell": "0306c8f8-d222-557b-b39a-a4eb9f846e5f"
+            },
+            "target": {
+              "cell": "a01e923d-6010-5395-96a1-8f5a4d41248c"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-05 buat bayar",
+              "description": "Nominal + order ref melalui API.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-05 buat bayar"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "0037f52b-44be-4e96-8f26-b2236c2e582f",
+            "source": {
+              "cell": "a01e923d-6010-5395-96a1-8f5a4d41248c"
+            },
+            "target": {
+              "cell": "5d1d6f5c-d005-5e5c-8542-5640e3743f2f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Instruksi VA/QRIS",
+              "description": "Provider ref dan instruksi pembayaran.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Instruksi VA/QRIS"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "49cf3dfa-4ee8-4443-80fa-b3e5ca821cba",
+            "source": {
+              "cell": "5d1d6f5c-d005-5e5c-8542-5640e3743f2f"
+            },
+            "target": {
+              "cell": "a01e923d-6010-5395-96a1-8f5a4d41248c"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Instruksi bayar",
+              "description": "Instruksi dan order ke pelanggan.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "internal",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Instruksi bayar"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "a0fde4ad-05f3-46ea-ad6e-df64ef573355",
+            "source": {
+              "cell": "a01e923d-6010-5395-96a1-8f5a4d41248c"
+            },
+            "target": {
+              "cell": "394bcdae-466b-5239-bda1-73b22b58446c"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Respons checkout",
+              "description": "Instruksi bayar dan status.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Respons checkout"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "ce6d53bf-9544-490b-a02e-5d1cf867f1eb",
+            "source": {
+              "cell": "394bcdae-466b-5239-bda1-73b22b58446c"
+            },
+            "target": {
+              "cell": "e3501370-2098-5651-8ada-637eb5c843a1"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTPS respons",
+              "description": "Informasi bayar/hasil.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "HTTPS respons"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "2acf60ad-48f7-4e0e-bee1-83c103c0f4a1",
+            "source": {
+              "cell": "e3501370-2098-5651-8ada-637eb5c843a1"
+            },
+            "target": {
+              "cell": "8a51fb71-7176-553c-91a9-30a05ba942e6"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-06 webhook",
+              "description": "Status + referensi transaksi.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-06 webhook"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "4fa0dd51-bc6c-40b7-9162-b5f6eb6e94d5",
+            "source": {
+              "cell": "5d1d6f5c-d005-5e5c-8542-5640e3743f2f"
+            },
+            "target": {
+              "cell": "e3501370-2098-5651-8ada-637eb5c843a1"
+            },
+            "vertices": [
+              {
+                "x": 1250,
+                "y": 40
+              },
+              {
+                "x": 450,
+                "y": 40
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Teruskan webhook",
+              "description": "Request ke endpoint publik backend.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Teruskan webhook"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "aaef2a31-cfec-4880-8c8c-a753935941bb",
+            "source": {
+              "cell": "e3501370-2098-5651-8ada-637eb5c843a1"
+            },
+            "target": {
+              "cell": "3d662e4b-c280-5255-9d67-a1548b42357d"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Event tervalidasi",
+              "description": "Hanya event yang lolos autentikasi/validasi diteruskan.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "internal",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Event tervalidasi"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "0e13e7a6-d039-40d1-8689-10938bb642e4",
+            "source": {
+              "cell": "3d662e4b-c280-5255-9d67-a1548b42357d"
+            },
+            "target": {
+              "cell": "88199f3d-19f8-59d3-ad15-9609fe36b64c"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Baca status / reference",
+              "description": "Pemeriksaan order dan transisi status.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Baca status / reference"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "ede195fa-ff6b-495c-8cc5-d1823d6377d8",
+            "source": {
+              "cell": "88199f3d-19f8-59d3-ad15-9609fe36b64c"
+            },
+            "target": {
+              "cell": "6e74231c-cc95-5ca3-b9a7-517dc737c706"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Status sebelumnya",
+              "description": "Nilai pembayaran dan pemilik status.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Status sebelumnya"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "bcb0957a-cf72-4ff4-9a4e-0827c33d80a9",
+            "source": {
+              "cell": "6e74231c-cc95-5ca3-b9a7-517dc737c706"
+            },
+            "target": {
+              "cell": "88199f3d-19f8-59d3-ad15-9609fe36b64c"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Update status atomik",
+              "description": "Idempotency/consistency; kontrol belum terverifikasi.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Update status atomik"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "821890be-1ac6-4b2a-b09e-031319ae1605",
+            "source": {
+              "cell": "88199f3d-19f8-59d3-ad15-9609fe36b64c"
+            },
+            "target": {
+              "cell": "6e74231c-cc95-5ca3-b9a7-517dc737c706"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Query status transaksi",
+              "description": "Rekonsiliasi status dengan provider.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Query status transaksi"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "68c55c38-fffa-41eb-9a88-a6fcb8da93aa",
+            "source": {
+              "cell": "88199f3d-19f8-59d3-ad15-9609fe36b64c"
+            },
+            "target": {
+              "cell": "5d1d6f5c-d005-5e5c-8542-5640e3743f2f"
+            },
+            "vertices": [
+              {
+                "x": 1250,
+                "y": 800
+              },
+              {
+                "x": 1550,
+                "y": 800
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Status transaksi",
+              "description": "Hasil query status untuk rekonsiliasi.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Status transaksi"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "06b9ee83-92b4-4a1a-b99b-31702d878295",
+            "source": {
+              "cell": "5d1d6f5c-d005-5e5c-8542-5640e3743f2f"
+            },
+            "target": {
+              "cell": "88199f3d-19f8-59d3-ad15-9609fe36b64c"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Status baru",
+              "description": "Respons hasil pembayaran.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "internal",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Status baru"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "63551b7f-d03c-4d14-8adb-68e410a1c000",
+            "source": {
+              "cell": "88199f3d-19f8-59d3-ad15-9609fe36b64c"
+            },
+            "target": {
+              "cell": "394bcdae-466b-5239-bda1-73b22b58446c"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Status baru (notifikasi)",
+              "description": "Pemicu notifikasi status order.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "internal",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Status baru (notifikasi)"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "209289e4-d6b0-4f79-b034-afaa6a4749ee",
+            "source": {
+              "cell": "88199f3d-19f8-59d3-ad15-9609fe36b64c"
+            },
+            "target": {
+              "cell": "3fe6cc9a-3fb9-4805-bca8-16b459530f8d"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F-11 email order",
+              "description": "Email transaksional status pembayaran.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "F-11 email order"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "eae8c5fe-9ee6-464a-aea4-4f536d7727c3",
+            "source": {
+              "cell": "3fe6cc9a-3fb9-4805-bca8-16b459530f8d"
+            },
+            "target": {
+              "cell": "e75eddc3-d8b3-524d-beb2-72557b389c1f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Order eligible",
+              "description": "Hanya setelah status pembayaran sah; dasar proses pengiriman.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "internal",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Order eligible"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "c780f927-2a4b-483c-a016-512db88113c3",
+            "source": {
+              "cell": "88199f3d-19f8-59d3-ad15-9609fe36b64c"
+            },
+            "target": {
+              "cell": "c4fcab13-7af4-5723-b887-8e8b12814d53"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "ACK webhook",
+              "description": "Respons endpoint ke provider.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP (internal)",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "ACK webhook"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "028c4251-5c93-4574-9c97-d2b0424de570",
+            "source": {
+              "cell": "3d662e4b-c280-5255-9d67-a1548b42357d"
+            },
+            "target": {
+              "cell": "e3501370-2098-5651-8ada-637eb5c843a1"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP ACK",
+              "description": "Pengakuan penerimaan webhook.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "HTTP ACK"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "c044222b-bc7c-4d2b-a4db-826e14f8c1fd",
+            "source": {
+              "cell": "e3501370-2098-5651-8ada-637eb5c843a1"
+            },
+            "target": {
+              "cell": "5d1d6f5c-d005-5e5c-8542-5640e3743f2f"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Log perubahan status",
+              "description": "Jejak transisi status pembayaran dan rekonsiliasi.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Log perubahan status"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "f3f5d67b-52a7-4989-a8d1-6b25ffb81cb1",
+            "source": {
+              "cell": "88199f3d-19f8-59d3-ad15-9609fe36b64c"
+            },
+            "target": {
+              "cell": "b9cb376e-e51d-42a8-95df-5bb3a6a1d487"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Log kegagalan verifikasi",
+              "description": "Jejak webhook tidak valid/replay.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Log kegagalan verifikasi"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "6963a642-aa22-4611-b328-e41a0263a827",
+            "source": {
+              "cell": "3d662e4b-c280-5255-9d67-a1548b42357d"
+            },
+            "target": {
+              "cell": "b9cb376e-e51d-42a8-95df-5bb3a6a1d487"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Baca API key payment",
+              "description": "Kredensial integrasi payment gateway.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Baca API key payment"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "f97207ff-956b-4f01-9096-db5703eb6685",
+            "source": {
+              "cell": "6b2ed796-9d4f-43b4-a6b9-298922d4ba97"
+            },
+            "target": {
+              "cell": "a01e923d-6010-5395-96a1-8f5a4d41248c"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Verifikasi webhook secret",
+              "description": "Secret untuk memverifikasi tanda tangan webhook.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "PostgreSQL",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Verifikasi webhook secret"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "d17b1d7f-50bd-4144-b13b-2d7a0d69b9ef",
+            "source": {
+              "cell": "6b2ed796-9d4f-43b4-a6b9-298922d4ba97"
+            },
+            "target": {
+              "cell": "3d662e4b-c280-5255-9d67-a1548b42357d"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "",
+              "description": "Trust boundary: TB1 | Public Internet ke Application Zone",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "TB1 Public → App"
+                  }
+                }
+              }
+            ],
+            "id": "ef35ab0c-b9a5-4bac-8dff-56de37f450a5",
+            "source": {
+              "x": 240,
+              "y": 40
+            },
+            "target": {
+              "x": 240,
+              "y": 1050
+            },
+            "vertices": []
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "",
+              "description": "Trust boundary: TB2 | Internal API ke Private PostgreSQL",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "TB2 App → Data"
+                  }
+                }
+              }
+            ],
+            "id": "ed0c48c9-893b-4272-b494-317d535fc9e5",
+            "source": {
+              "x": 1280,
+              "y": 40
+            },
+            "target": {
+              "x": 1280,
+              "y": 1050
+            },
+            "vertices": []
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "",
+              "description": "Trust boundary: TB3 | Application ke Provider Eksternal",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "TB3 App → External"
+                  }
+                }
+              }
+            ],
+            "id": "3d861cae-05d7-4654-90f4-51085dbdf3f4",
+            "source": {
+              "x": 1700,
+              "y": 40
+            },
+            "target": {
+              "x": 1700,
+              "y": 1050
+            },
+            "vertices": []
+          }
+        ]
+      }
+    ],
+    "diagramTop": 2,
+    "reviewer": "",
+    "threatTop": 1000
+  }
+}
